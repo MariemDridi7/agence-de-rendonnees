@@ -1,0 +1,178 @@
+/* Variables */
+$primary-color: #1976d2;
+$success-color: #4CAF50;
+$warning-color: #FFC107;
+$danger-color: #F44336;
+
+/* Styles généraux */
+:host {
+  display: block;
+  min-height: calc(100vh - 200px);
+}
+
+/* Statistiques */
+.stat-card {
+  border-radius: 12px;
+  border: 2px solid rgba($primary-color, 0.1);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    border-color: $primary-color;
+  }
+  
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Formulaire */
+mat-card-header.bg-success {
+  background: linear-gradient(135deg, $success-color 0%, darken($success-color, 10%) 100%);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Sélecteur de note */
+.note-selector {
+  display: flex;
+  gap: 5px;
+  
+  .note-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.2);
+    }
+    
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+/* Zone de commentaire */
+textarea {
+  resize: vertical;
+  min-height: 150px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Bouton de soumission */
+.submit-btn {
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px 40px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  
+  &:hover:not([disabled]) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba($primary-color, 0.3);
+  }
+  
+  &[disabled] {
+    opacity: 0.6;
+  }
+}
+
+/* Cartes d'avis */
+.avis-card {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .avis-commentaire {
+    color: #444;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    white-space: pre-line;
+  }
+}
+
+/* Formatage du commentaire */
+::ng-deep .avis-commentaire {
+  p {
+    margin-bottom: 0.5rem;
+  }
+  
+  br {
+    content: '';
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1.display-4 {
+    font-size: 2rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem !important;
+  }
+  
+  .row-cols-md-2 {
+    row-gap: 1.5rem;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .note-selector {
+    gap: 2px;
+    
+    mat-icon {
+      font-size: 28px !important;
+    }
+  }
+  
+  .avis-card {
+    .d-flex.justify-content-between {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .text-end {
+      text-align: left !important;
+    }
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avis-card {
+  animation: fadeIn 0.5s ease forwards;
+}

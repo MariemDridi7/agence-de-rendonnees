@@ -1,0 +1,209 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <!-- Titre principal -->
+      <div class="text-center mb-5">
+        <h1 class="display-4 text-primary">
+          <mat-icon class="me-3" style="vertical-align: middle;">contact_page</mat-icon>
+          Contactez-moi
+        </h1>
+        <p class="lead text-muted">
+          N'hésitez pas à me contacter pour organiser votre prochaine aventure !
+        </p>
+      </div>
+
+      <!-- Carte de visite principale -->
+      <div class="row">
+        <!-- Carte gauche : Photo et informations -->
+        <div class="col-md-5 mb-4">
+          <mat-card class="shadow-lg h-100">
+            <mat-card-content class="p-4 text-center">
+              <!-- Photo -->
+              <div class="mb-4">
+                <div class="photo-container mx-auto mb-3">
+                  <img [src]="photoUrl" 
+                       [alt]="nomComplet" 
+                       class="profile-photo"
+                       (error)="onImageError($event)">
+                </div>
+                <h3 class="text-primary">{{ nomComplet }}</h3>
+                <p class="text-muted">
+                  <mat-icon class="me-1" style="font-size: 16px;">work</mat-icon>
+                  {{ poste }}
+                </p>
+              </div>
+
+              <mat-divider class="my-4"></mat-divider>
+
+              <!-- Informations de contact -->
+              <div class="contact-info text-start">
+                <!-- Téléphone -->
+                <div class="d-flex align-items-center mb-3">
+                  <div class="contact-icon">
+                    <mat-icon class="text-primary">phone</mat-icon>
+                  </div>
+                  <div class="ms-3">
+                    <div class="fw-bold text-muted">Téléphone</div>
+                    <a [href]="'tel:' + telephone" 
+                       class="text-decoration-none contact-link">
+                      {{ telephone }}
+                    </a>
+                    <button mat-icon-button color="primary" 
+                            class="ms-2 copy-btn"
+                            (click)="copierTelephone()"
+                            matTooltip="Copier le numéro">
+                      <mat-icon>content_copy</mat-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="d-flex align-items-center mb-3">
+                  <div class="contact-icon">
+                    <mat-icon class="text-primary">email</mat-icon>
+                  </div>
+                  <div class="ms-3">
+                    <div class="fw-bold text-muted">Email</div>
+                    <a [href]="'mailto:' + email" 
+                       class="text-decoration-none contact-link">
+                      {{ email }}
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Facebook -->
+                <div class="d-flex align-items-center">
+                  <div class="contact-icon">
+                    <mat-icon class="text-primary">facebook</mat-icon>
+                  </div>
+                  <div class="ms-3">
+                    <div class="fw-bold text-muted">Facebook</div>
+                    <a [href]="facebookUrl" 
+                       target="_blank"
+                       class="text-decoration-none contact-link">
+                      Mariem Dridi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Carte droite : Actions et détails -->
+        <div class="col-md-7">
+          <mat-card class="shadow-lg h-100">
+            <mat-card-content class="p-4">
+              <!-- Actions rapides -->
+              <h4 class="text-primary mb-4">
+                <mat-icon class="me-2">flash_on</mat-icon>
+                Actions rapides
+              </h4>
+              
+              <div class="row g-3 mb-5">
+                <!-- Appeler -->
+                <div class="col-md-6">
+                  <button mat-raised-button color="primary" 
+                          class="w-100 py-3 action-btn"
+                          (click)="appeler()">
+                    <mat-icon class="me-2">call</mat-icon>
+                    Appeler maintenant
+                  </button>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="col-md-6">
+                  <button mat-raised-button color="success" 
+                          class="w-100 py-3 action-btn"
+                          (click)="envoyerWhatsApp()">
+                    <mat-icon class="me-2">chat</mat-icon>
+                    Envoyer un WhatsApp
+                  </button>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <button mat-raised-button color="accent" 
+                          class="w-100 py-3 action-btn"
+                          (click)="envoyerEmail()">
+                    <mat-icon class="me-2">email</mat-icon>
+                    Envoyer un email
+                  </button>
+                </div>
+
+                <!-- Facebook -->
+                <div class="col-md-6">
+                  <button mat-raised-button 
+                          style="background-color: #1877F2; color: white;" 
+                          class="w-100 py-3 action-btn"
+                          (click)="ouvrirFacebook()">
+                    <mat-icon class="me-2">facebook</mat-icon>
+                    Voir mon Facebook
+                  </button>
+                </div>
+              </div>
+
+              <!-- Horaires de contact -->
+              <h4 class="text-primary mb-4">
+                <mat-icon class="me-2">schedule</mat-icon>
+                Horaires de contact
+              </h4>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <mat-icon class="text-primary me-2">today</mat-icon>
+                      <span class="fw-bold">Lundi - Vendredi</span>
+                    </div>
+                    <p class="mb-0 ms-4">8h00 - 18h00</p>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <mat-icon class="text-primary me-2">weekend</mat-icon>
+                      <span class="fw-bold">Samedi</span>
+                    </div>
+                    <p class="mb-0 ms-4">9h00 - 13h00</p>
+                  </div>
+                </div>
+                
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <mat-icon class="text-primary me-2">emergency</mat-icon>
+                      <span class="fw-bold">Urgences</span>
+                    </div>
+                    <p class="mb-0 ms-4">Disponible 24h/24</p>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <mat-icon class="text-primary me-2">timer</mat-icon>
+                      <span class="fw-bold">Réponse</span>
+                    </div>
+                    <p class="mb-0 ms-4">Sous 24 heures</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Note importante -->
+              <div class="mt-4 p-3 bg-light rounded">
+                <div class="d-flex align-items-start">
+                  <mat-icon class="text-warning me-2">info</mat-icon>
+                  <div>
+                    <p class="mb-2 fw-bold">Pour une réponse optimale :</p>
+                    <p class="mb-0 small">
+                      Précisez la randonnée qui vous intéresse et vos dates préférées. 
+                      Je vous répondrai personnellement pour organiser votre aventure.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

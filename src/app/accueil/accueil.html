@@ -1,0 +1,358 @@
+<div class="container py-4">
+
+  <div class="text-center mb-5">
+    <h1 class="display-4 text-primary mb-3">
+      <mat-icon class="me-3" style="vertical-align: middle; font-size: 48px;">terrain</mat-icon>
+      Nos Randonnées Exceptionnelles
+    </h1>
+    <p class="lead text-muted">
+      Découvrez la beauté de la Tunisie à travers nos randonnées guidées. 
+      Des forêts du Nord aux oasis du Sud, vivez une expérience unique.
+    </p>
+  </div>
+
+ 
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+   
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1501554728187-ce583db33af7?w=500" 
+             alt="Ain Drahem" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Tabarka
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Ain Drahem
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description"> PROGRAMME COMPLET : <br>découvrir l'expérience des chutes de neige avec une nuit dans un hotel de luxe </p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              01 Janvier 2026
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #00C851;">
+              8 places disponibles
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              150 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+<mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Tabarka',
+       date: '2026-01-01',
+       lieu: 'Ain Drahem',
+       prix: 150,
+       places: 8
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+</mat-card-actions>
+      </mat-card>
+    </div>
+
+   
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=500" 
+             alt="Tozeur" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Tozeur
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Tozeur
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description"> PROGRAMME COMPLET : <br>Découverte des oasis du désert tunisien avec nuitée au hotel 5 étoiles </p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              18 Décembre 2025
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #00C851;">
+              12 places disponibles
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              400 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Tozeur',
+       date: '2025-12-18',
+       lieu: 'Tozeur',
+       prix: 400,
+       places: 12
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+</mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Randonnée 3 -->
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1521336575822-6da63fb45455?w=500" 
+             alt="Matmata" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Matmata
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Matmata
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description">PROGRAMME COMPLET : <br> Visite des habitations troglodytes </p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              06 Décembre 2025
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #ffbb33;">
+              6 places disponibles
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              250 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+       <mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Matmata',
+       date: '2025-12-06',
+       lieu: 'Matmata',
+       prix: 250,
+       places: 6
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+</mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Randonnée 4 -->
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=500" 
+             alt="Chenini" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Chenini
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Chenini
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description">Exploration du village berbère historique</p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              10 Janvier 2026
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #00C851;">
+              10 places
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              130 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Chenini',
+       date: '2024-07-01',
+       lieu: 'Chenini',
+       prix: 130,
+       places: 10
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+</mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Randonnée 5 -->
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500" 
+             alt="Toujane" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Toujane
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Toujane
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description">Randonnée culturelle dans les montagnes</p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              13 Decembre 2025
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #00C851;">
+              15 places disponibles
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              110 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Toujane',
+       date: '2025-12-13',
+       lieu: 'Toujane',
+       prix: 140,
+       places: 15
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+</mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Randonnée 6 -->
+    <div class="col">
+      <mat-card class="h-100 shadow-sm hover-card">
+        <img mat-card-image 
+             src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500" 
+             alt="Bizerte" 
+             class="card-image">
+        
+        <mat-card-header>
+          <mat-card-title class="text-primary fw-bold">
+            Randonnée vers Bizerte
+          </mat-card-title>
+          <mat-card-subtitle class="text-muted">
+            <mat-icon class="me-1" style="font-size: 16px;">location_on</mat-icon>
+            Bizerte
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p class="mt-3 description">Randonnée côtière et visite du vieux port et les beaux plages a Bizerte</p>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <mat-chip color="primary" selected class="date-chip">
+              <mat-icon class="me-1">calendar_today</mat-icon>
+              10 Juillet 2026
+            </mat-chip>
+            
+            <span class="badge rounded-pill px-3 py-2 places-badge" style="background-color: #00C851;">
+              45 places disponibles
+            </span>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <span class="fs-4 fw-bold text-success">
+              500 DT
+            </span>
+            <small class="text-muted d-block">par personne</small>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions class="p-3">
+  <a mat-raised-button color="primary" class="w-100 py-2 reservation-btn" 
+     [routerLink]="['/login']" 
+     [queryParams]="{
+       randonnee: 'Randonnée vers Bizerte',
+       date: '2025-12-10',
+       lieu: 'Bizerte',
+       prix: 100,
+       places: 20
+     }">
+    <mat-icon class="me-2">how_to_reg</mat-icon>
+    Réserver maintenant
+  </a>
+    </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

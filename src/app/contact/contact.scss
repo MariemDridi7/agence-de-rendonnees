@@ -1,0 +1,137 @@
+/* Variables */
+$primary-color: #1976d2;
+$primary-color-dark: #1565c0; // Version plus foncée manuelle
+$facebook-color: #1877F2;
+$whatsapp-color: #25D366;
+
+/* Styles généraux */
+:host {
+  display: block;
+  min-height: calc(100vh - 200px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Photo de profil */
+.photo-container {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  
+  .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Icônes de contact */
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba($primary-color, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  mat-icon {
+    font-size: 20px;
+  }
+}
+
+/* Liens de contact */
+.contact-link {
+  color: $primary-color;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    color: $primary-color-dark; // Version fixe au lieu de color.adjust
+    text-decoration: underline !important;
+  }
+}
+
+/* Bouton de copie */
+.copy-btn {
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1);
+  }
+}
+
+/* Boutons d'action */
+.action-btn {
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  mat-icon {
+    font-size: 24px;
+  }
+}
+
+/* Cartes */
+mat-card {
+  border-radius: 15px;
+  border: none;
+  
+  &:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .photo-container {
+    width: 150px;
+    height: 150px;
+  }
+  
+  h1.display-4 {
+    font-size: 2rem;
+  }
+  
+  .row.g-3 {
+    row-gap: 1rem;
+  }
+  
+  .action-btn {
+    padding: 12px !important;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.row > div {
+  animation: fadeInUp 0.5s ease forwards;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+}

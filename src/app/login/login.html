@@ -1,0 +1,165 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      <mat-card class="shadow-lg">
+       
+        <mat-card-header class="bg-primary text-white p-4">
+          <mat-card-title class="text-white d-flex align-items-center">
+            <mat-icon class="me-3">edit</mat-icon>
+            Formulaire d'Inscription
+          </mat-card-title>
+          <mat-card-subtitle class="text-white-50">
+            Complétez vos informations pour réserver votre randonnée
+          </mat-card-subtitle>
+        </mat-card-header>
+
+      
+        <mat-card-content class="p-4">
+          <form (ngSubmit)="validerInscription()" #inscriptionForm="ngForm">
+          
+            <h5 class="text-primary mb-3">
+  <mat-icon class="me-2">person</mat-icon>
+  {{ reservationActive ? 'Vos informations personnelles' : 'Informations personnelles' }}
+</h5>
+            
+            <div class="row">
+           
+              <div class="col-md-6 mb-3">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Nom</mat-label>
+                  <input matInput [(ngModel)]="nom" name="nom" required>
+                  <mat-icon matPrefix>badge</mat-icon>
+                  <mat-error>Le nom est requis</mat-error>
+                </mat-form-field>
+              </div>
+           
+              <div class="col-md-6 mb-3">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Prénom</mat-label>
+                  <input matInput [(ngModel)]="prenom" name="prenom" required>
+                  <mat-icon matPrefix>person</mat-icon>
+                  <mat-error>Le prénom est requis</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="row">
+          
+              <div class="col-md-6 mb-3">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Téléphone</mat-label>
+                  <input matInput [(ngModel)]="telephone" name="telephone" 
+                         type="tel" pattern="^\+216[0-9]{8}$" required>
+                  <mat-icon matPrefix>phone</mat-icon>
+                  <mat-hint>Format: +216XXXXXXXX</mat-hint>
+                  <mat-error>Format invalide</mat-error>
+                </mat-form-field>
+              </div>
+
+           
+              <div class="col-md-6 mb-3">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Email</mat-label>
+                  <input matInput [(ngModel)]="email" name="email" 
+                         type="email" required>
+                  <mat-icon matPrefix>email</mat-icon>
+                  <mat-error>Email invalide</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-1">
+            <strong>Randonnée :</strong> {{ randonneeChoisie }}
+          </p>
+          <p class="mb-1">
+            <strong>Lieu :</strong> {{ lieuRandonnee }}
+          </p>
+          <p class="mb-1">
+            <strong>Date :</strong> {{ getDateFormatee() }}
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p class="mb-1">
+            <strong>Prix :</strong> <span class="fw-bold text-success">{{ getPrixFormate() }}</span>
+          </p>
+          <p class="mb-1">
+            <strong>Jours restants :</strong> {{ getJoursRestants() }} jours
+          </p>
+          <p class="mb-1">
+            <strong>Places disponibles :</strong> {{ placesDisponibles }}
+          </p>
+        </div>
+      </div>
+      
+      <div class="mt-2 p-2 bg-white rounded">
+        <small class="text-muted">
+          <mat-icon class="me-1" style="font-size: 16px;">info</mat-icon>
+          Ces informations sont pré-remplies depuis la page d'accueil.
+          Complétez vos coordonnées pour finaliser la réservation.
+        </small>
+      </div>
+
+
+<div *ngIf="!reservationActive" class="mb-4">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Randonnée choisie</mat-label>
+    <mat-select [(ngModel)]="randonneeChoisie" name="randonneeChoisie">
+      <mat-option value="">-- Sélectionnez une randonnée --</mat-option>
+      <mat-option value="Randonnée vers Tabarka">Randonnée vers Tabarka</mat-option>
+      <mat-option value="Randonnée vers Tozeur">Randonnée vers Tozeur</mat-option>
+      <mat-option value="Randonnée vers Matmata">Randonnée vers Matmata</mat-option>
+      <mat-option value="Randonnée vers Chenini">Randonnée vers Chenini</mat-option>
+      <mat-option value="Randonnée vers Toujane">Randonnée vers Toujane</mat-option>
+      <mat-option value="Randonnée vers Bizerte">Randonnée vers Bizerte</mat-option>
+    </mat-select>
+    <mat-icon matPrefix>landscape</mat-icon>
+  </mat-form-field>
+</div>
+
+
+          
+            <div class="mb-4 mt-4">
+              <mat-checkbox [(ngModel)]="accepteConditions" name="accepteConditions" required>
+                <span class="fw-bold">J'accepte de payer avant le 
+                <span class="text-primary">{{ getDateLimitePaiement() }}</span></span>
+              </mat-checkbox>
+              <div class="mt-2 p-3 bg-light rounded">
+                <p class="mb-2">
+                  <mat-icon class="me-2" style="color: #ff9800;">warning</mat-icon>
+                  <strong>Condition de paiement :</strong>
+                </p>
+                <p class="mb-0 small">
+                  Le paiement complet doit être effectué <strong>une semaine avant la date de la randonnée</strong>. 
+                  En cas de non-paiement dans les délais, votre réservation sera automatiquement annulée.
+                </p>
+              </div>
+            </div>
+
+           
+            <div *ngIf="reservationActive" class="alert alert-info border-info mb-4">
+  <div class="d-flex align-items-start">
+    <mat-icon class="me-3 mt-1" style="color: #0d6efd;">hiking</mat-icon>
+    <div class="flex-grow-1">
+      <h5 class="mb-2 text-primary">
+        <mat-icon class="me-2" style="vertical-align: middle;">check_circle</mat-icon>
+  Réservation en cours
+      </h5>
+            
+            <div class="d-flex gap-3 mt-4">
+              <button mat-raised-button color="primary" type="submit" 
+                      [disabled]="!inscriptionForm.valid || isSubmitting"
+                      class="flex-grow-1 py-3">
+                <mat-icon class="me-2">{{ isSubmitting ? 'hourglass_empty' : 'check_circle' }}</mat-icon>
+                {{ isSubmitting ? 'Traitement en cours...' : 'Confirmer la réservation' }}
+              </button>
+              
+              <button mat-stroked-button color="warn" type="button" 
+                      routerLink="/accueil">
+                <mat-icon class="me-2">cancel</mat-icon>
+                Annuler
+              </button>
+            </div>
+        

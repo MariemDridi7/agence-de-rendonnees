@@ -1,0 +1,226 @@
+<div class="container py-4">
+  <!-- En-tête avec statistiques -->
+  <div class="text-center mb-5">
+    <h1 class="display-4 text-primary mb-3">
+      <mat-icon class="me-3" style="vertical-align: middle;">forum</mat-icon>
+      Vos Avis
+    </h1>
+    <p class="lead text-muted mb-4">
+      Partagez votre expérience et découvrez ce que pensent les autres randonneurs
+    </p>
+    
+    <!-- Statistiques -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-4 col-lg-3 mb-3">
+        <mat-card class="stat-card">
+          <mat-card-content class="text-center p-3">
+            <div class="stat-number text-primary">{{ nombreAvis }}</div>
+            <div class="stat-label">Avis publiés</div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+      <div class="col-md-4 col-lg-3 mb-3">
+        <mat-card class="stat-card">
+          <mat-card-content class="text-center p-3">
+            <div class="stat-number" [style.color]="getCouleurNote(noteMoyenne)">
+              {{ noteMoyenne }}/5
+            </div>
+            <div class="stat-label">Note moyenne</div>
+            <div class="mt-2">
+              <mat-icon *ngFor="let etoile of getEtoiles(arrondirNote(noteMoyenne))" 
+                        [style.color]="'#FFD700'">
+                {{ etoile }}
+              </mat-icon>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire pour ajouter un avis -->
+  <div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+      <mat-card class="shadow-lg mb-4">
+        <mat-card-header class="bg-success text-white p-3">
+          <mat-card-title>
+            <mat-icon class="me-2">rate_review</mat-icon>
+            Partagez votre expérience
+          </mat-card-title>
+          <mat-card-subtitle class="text-white-50">
+            Votre avis compte pour nous et pour les futurs randonneurs
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content class="p-4">
+          <form (ngSubmit)="ajouterAvis()" #avisForm="ngForm">
+            <!-- Nom -->
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Votre nom</mat-label>
+              <input matInput [(ngModel)]="nomUtilisateur" name="nom" 
+                     placeholder="Ex: Mohamed Ali" required>
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-hint>Votre nom sera affiché avec votre avis</mat-hint>
+            </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Destination / Ville</mat-label>
+        <mat-select [(ngModel)]="destinationSelectionnee" name="destination">
+        <mat-option value="">-- Sélectionnez une ville --</mat-option>
+        <mat-option *ngFor="let ville of destinations" [value]="ville">
+        {{ ville }}
+        </mat-option>
+  </mat-select>
+  <mat-icon matPrefix>location_on</mat-icon>
+  <mat-hint>Choisissez où s'est déroulée votre randonnée</mat-hint>
+</mat-form-field>
+
+            <!-- Note -->
+            <div class="mb-4">
+              <label class="form-label d-block mb-2">
+                <mat-icon class="me-1" style="vertical-align: middle;">star</mat-icon>
+                Votre note
+              </label>
+              <div class="d-flex align-items-center">
+                <div class="note-selector">
+                  <button type="button" *ngFor="let i of [1,2,3,4,5]" 
+                          (click)="noteSelectionnee = i"
+                          class="note-btn">
+                    <mat-icon [style.color]="i <= noteSelectionnee ? '#FFD700' : '#ddd'"
+                              [style.fontSize]="'32px'">
+                      {{ i <= noteSelectionnee ? 'star' : 'star_border' }}
+                    </mat-icon>
+                  </button>
+                </div>
+                <span class="ms-3 fs-5 fw-bold">
+                  {{ noteSelectionnee }}/5
+                </span>
+              </div>
+            </div>
+
+            <!-- Grand label de description -->
+            <div class="mb-4">
+              <label class="form-label d-block mb-2">
+                <mat-icon class="me-1" style="vertical-align: middle;">description</mat-icon>
+                Votre commentaire
+                <span class="text-muted small"> (minimum 10 caractères)</span>
+              </label>
+              <mat-form-field appearance="outline" class="w-100">
+                <textarea matInput [(ngModel)]="nouveauAvis" name="avis" 
+                          rows="6" 
+                          placeholder="Racontez-nous votre expérience : comment s'est passée la randonnée ? Qu'avez-vous aimé ? Des suggestions ?..."
+                          required
+                          #commentaireInput="ngModel"
+                          minlength="10"></textarea>
+                <mat-icon matPrefix>comment</mat-icon>
+                <mat-hint>
+                  {{ nouveauAvis.length }} caractères 
+                  <span *ngIf="nouveauAvis.length < 10" class="text-danger">
+                    (minimum 10 requis)
+                  </span>
+                </mat-hint>
+                <mat-error *ngIf="commentaireInput.errors?.['minlength']">
+                  Le commentaire doit contenir au moins 10 caractères
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Bouton de soumission -->
+            <div class="text-center">
+              <button mat-raised-button color="primary" type="submit" 
+                      class="px-5 py-2 submit-btn">
+                <mat-icon class="me-2">send</mat-icon>
+                Publier mon avis
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Liste des avis -->
+  <div class="row">
+    <div class="col-12">
+      <mat-card class="shadow">
+        <mat-card-header class="bg-primary text-white p-3">
+          <mat-card-title class="d-flex justify-content-between align-items-center w-100">
+            <span>
+              <mat-icon class="me-2">reviews</mat-icon>
+              Avis des randonneurs
+            </span>
+            <span class="badge bg-light text-primary fs-6">
+              {{ avisListe.length }} avis
+            </span>
+          </mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content class="p-4">
+          <!-- Message si pas d'avis -->
+          <div *ngIf="avisListe.length === 0" class="text-center py-5">
+            <mat-icon class="display-1 text-muted mb-3">reviews</mat-icon>
+            <h4 class="text-muted mb-3">Aucun avis pour le moment</h4>
+            <p class="text-muted">Soyez le premier à partager votre expérience!</p>
+          </div>
+
+          
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col" *ngFor="let avis of avisListe">
+              <mat-card class="h-100 avis-card">
+                
+                <mat-card-header>
+                  <div class="d-flex justify-content-between w-100 align-items-start">
+                    <div>
+                      <mat-card-title class="mb-1">
+                        {{ avis.nom }}
+                      </mat-card-title>
+                      <mat-card-subtitle class="text-muted">
+                        <mat-icon class="me-1" style="font-size: 14px;">calendar_today</mat-icon>
+                        {{ avis.date }}
+                        <span *ngIf="avis.destination" class="ms-2">
+                          <mat-icon class="me-1" style="font-size: 14px;">location_on</mat-icon>
+                          {{ avis.destination }}
+                        </span>
+                      </mat-card-subtitle>
+                    </div>
+                    
+                    <!-- Note en étoiles -->
+                    <div class="text-end">
+                      <div class="d-flex align-items-center">
+                        <span class="me-2 fw-bold" [style.color]="getCouleurNote(avis.note)">
+                          {{ avis.note }}/5
+                        </span>
+                        <div>
+                          <mat-icon *ngFor="let etoile of getEtoiles(avis.note)" 
+                                    [style.color]="'#FFD700'" 
+                                    style="font-size: 18px;">
+                            {{ etoile }}
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </mat-card-header>
+                
+                <mat-divider class="my-2"></mat-divider>
+                
+                <!-- Commentaire -->
+                <mat-card-content class="p-3">
+                  <p class="mb-0 avis-commentaire" [innerHTML]="formatCommentaire(avis.commentaire)"></p>
+                </mat-card-content>
+                
+                <!-- Actions (optionnel) -->
+                <mat-card-actions class="px-3 pb-3 pt-0" *ngIf="false"> <!-- Caché pour l'instant -->
+                  <button mat-button color="warn" (click)="supprimerAvis(avis.id)">
+                    <mat-icon>delete</mat-icon>
+                    Supprimer
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

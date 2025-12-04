@@ -1,0 +1,178 @@
+<!-- souhaits.component.html -->
+<div class="container py-5">
+  <!-- En-tête -->
+  <div class="text-center mb-5">
+    <h1 class="display-4 text-primary mb-3">
+      <mat-icon class="me-3" style="vertical-align: middle;">travel_explore</mat-icon>
+      Mes Souhaits de Voyage
+    </h1>
+    <p class="lead text-muted">
+      Enregistrez les destinations tunisiennes que vous souhaitez explorer
+    </p>
+  </div>
+
+  <!-- Formulaire principal -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-8">
+      <mat-card class="shadow-lg">
+        <mat-card-header class="bg-info text-white p-4">
+          <mat-card-title class="d-flex align-items-center">
+            <mat-icon class="me-3">add_location</mat-icon>
+            Nouveau souhait de destination
+          </mat-card-title>
+          <mat-card-subtitle class="text-white-50 mt-2">
+            Où aimeriez-vous aller pour votre prochaine aventure ?
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="p-4">
+          <!-- Question principale -->
+          <div class="mb-4">
+            <h4 class="text-primary mb-3">
+              <mat-icon class="me-2" style="vertical-align: middle;">help_outline</mat-icon>
+              Souhaitez-vous aller à une autre place ?
+            </h4>
+          </div>
+
+          <!-- Sélection depuis la liste -->
+          <mat-form-field appearance="outline" class="w-100 mb-4">
+            <mat-label>Choisissez une destination</mat-label>
+            <mat-select [(ngModel)]="souhaitSelectionne">
+              <mat-option value="">-- Sélectionnez une ville --</mat-option>
+              <mat-option *ngFor="let ville of villesTunisie" [value]="ville">
+                {{ ville }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-hint>Sélectionnez parmi les principales villes tunisiennes</mat-hint>
+          </mat-form-field>
+
+          <!-- Séparateur OU -->
+          <div class="text-center my-4">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1 border-top"></div>
+              <span class="mx-3 text-muted fw-bold">OU</span>
+              <div class="flex-grow-1 border-top"></div>
+            </div>
+          </div>
+
+          <!-- Destination personnalisée -->
+          <div class="mb-4">
+            <label class="form-label d-block mb-3">
+              <mat-icon class="me-2" style="vertical-align: middle;">edit_location</mat-icon>
+              <strong>Écrivez une autre destination</strong>
+            </label>
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput [(ngModel)]="nouvelleVille"
+                     placeholder="Ex: Mon village, Mon oasis préférée, Une plage secrète...">
+              <mat-icon matPrefix>create</mat-icon>
+              <mat-hint>Entrez le nom d'un lieu non listé ci-dessus</mat-hint>
+            </mat-form-field>
+          </div>
+
+          <!-- Bouton d'ajout -->
+          <div class="text-center mt-4">
+            <button mat-raised-button color="primary" 
+                    (click)="ajouterSouhait()"
+                    class="px-5 py-3"
+                    [disabled]="!souhaitSelectionne && !nouvelleVille.trim()">
+              <mat-icon class="me-2">add_circle</mat-icon>
+              Ajouter à mes souhaits
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Liste des souhaits enregistrés -->
+  <div class="row">
+    <div class="col-12">
+      <mat-card class="shadow">
+        <mat-card-header class="bg-primary text-white p-4">
+          <mat-card-title class="d-flex justify-content-between align-items-center w-100">
+            <span>
+              <mat-icon class="me-3">favorite</mat-icon>
+              Mes Destinations Souhaitées
+            </span>
+            <span class="badge bg-light text-primary fs-6">
+              {{ souhaitsEnregistres.length }} souhait(s)
+            </span>
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content class="p-4">
+          <!-- Message si vide -->
+          <div *ngIf="souhaitsEnregistres.length === 0" class="text-center py-5">
+            <mat-icon class="display-1 text-muted mb-4">beach_access</mat-icon>
+            <h4 class="text-muted mb-3">Aucun souhait enregistré</h4>
+            <p class="text-muted">Commencez par ajouter vos premières destinations tunisiennes !</p>
+          </div>
+
+          <!-- Liste des souhaits -->
+          <div class="row row-cols-1 row-cols-md-2 g-4" *ngIf="souhaitsEnregistres.length > 0">
+            <div class="col" *ngFor="let souhait of souhaitsEnregistres">
+              <mat-card class="h-100">
+                <mat-card-header>
+                  <div class="d-flex justify-content-between w-100 align-items-start">
+                    <div>
+                      <mat-card-title class="mb-2">
+                        <mat-icon class="me-2" [style.color]="souhait.type === 'liste' ? '#1976d2' : '#4caf50'">
+                          {{ souhait.type === 'liste' ? 'location_city' : 'edit_location' }}
+                        </mat-icon>
+                        {{ souhait.destination }}
+                      </mat-card-title>
+                      <mat-card-subtitle class="text-muted">
+                        <mat-icon class="me-1" style="font-size: 14px;">calendar_today</mat-icon>
+                        Ajouté le {{ souhait.date }}
+                        <span class="ms-2 badge" [ngClass]="souhait.type === 'liste' ? 'bg-primary' : 'bg-success'">
+                          {{ souhait.type === 'liste' ? 'Liste' : 'Personnalisé' }}
+                        </span>
+                      </mat-card-subtitle>
+                    </div>
+                    
+                    <!-- Bouton suppression -->
+                    <button mat-icon-button color="warn" 
+                            (click)="supprimerSouhait(souhait.id)"
+                            matTooltip="Supprimer ce souhait">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </mat-card-header>
+                
+                <mat-card-content class="p-3">
+                  <div class="d-flex align-items-center">
+                    <mat-icon class="me-2" style="color: #ff9800;">flag</mat-icon>
+                    <span class="fw-medium">Prochaine destination à explorer en Tunisie</span>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="row mt-5">
+    <div class="col-md-6">
+      <mat-card class="text-center h-100">
+        <mat-card-content class="p-4">
+          <mat-icon class="display-4 text-primary mb-3">location_on</mat-icon>
+          <h3>{{ souhaitsEnregistres.length }}</h3>
+          <p class="text-muted">Destinations souhaitées</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div class="col-md-6">
+      <mat-card class="text-center h-100">
+        <mat-card-content class="p-4">
+          <mat-icon class="display-4 text-success mb-3">explore</mat-icon>
+          <h3>{{ villesTunisie.length }}</h3>
+          <p class="text-muted">Villes disponibles dans la liste</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
